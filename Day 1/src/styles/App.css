@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Notable&display=swap");
 @import "tailwindcss";
 
 @layer base {
@@ -22,6 +23,7 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
     --radius: 0.5rem;
+    --font-Gravitas: "Notable", sans-serif;
   }
 
   .dark {
@@ -56,4 +58,9 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+}
+
+/* ensure headings use Notable font loaded above (applied directly) */
+h1 {
+  font-family: "Notable", sans-serif;
 }
