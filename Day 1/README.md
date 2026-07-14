@@ -1,16 +1,78 @@
-# React + Vite
+# Day 1 — Three.js Learning
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A starter project for learning Three.js with React, Vite, Tailwind CSS, and @react-three/fiber.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains a minimal React + Vite application using `@react-three/fiber` and `@react-three/drei` to render a simple 3D scene. The scene includes:
 
-## React Compiler
+- a red cube rendered with Three.js geometry and material
+- orbit controls to rotate the camera around the cube
+- a fullscreen canvas layer for the 3D scene
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies
 
-## Expanding the ESLint configuration
+- `react` / `react-dom`
+- `vite` for development and build tooling
+- `@react-three/fiber` for React-based Three.js rendering
+- `@react-three/drei` for Three.js helpers (
+  `OrbitControls`
+  )
+- `three` as the WebGL 3D engine
+- `tailwindcss` for styling
+- ESLint for linting
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+- `index.html` — main HTML entry point with `#root`
+- `src/main.jsx` — app bootstrap and render logic
+- `src/App.jsx` — React component containing the Three.js scene
+- `src/styles/App.css` — Tailwind CSS import and base styles
+- `vite.config.js` — Vite configuration with React and Tailwind plugins
+- `package.json` — dependencies and scripts
+
+## Local Setup
+
+1. Open the project folder in your terminal:
+   ```bash
+   cd "e:/Three Js Learning/Day 1"
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open the local URL printed by Vite in your browser.
+
+## Available Scripts
+
+- `npm run dev` — start Vite development server
+- `npm run build` — build production assets
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint across the project
+
+## What This Project Demonstrates
+
+- how to integrate Three.js into a React app with `@react-three/fiber`
+- how to use `OrbitControls` to interact with the scene
+- how to create a basic mesh with `boxGeometry` and `meshBasicMaterial`
+- how to apply Tailwind styling to a fullscreen canvas layout
+
+## Notes
+
+- The canvas is currently fixed to the viewport using `className="h-screen w-full fixed z-30"`.
+- Zoom is disabled on `OrbitControls` via `enableZoom={false}`.
+- The mesh uses a basic material and no lighting, which is ideal for early Three.js experimentation.
+
+## Next Steps
+
+To extend this learning project, consider adding:
+
+- lighting and shadows
+- additional geometry or models
+- animated transforms
+- controls for material/color changes
+- responsive scene resizing
