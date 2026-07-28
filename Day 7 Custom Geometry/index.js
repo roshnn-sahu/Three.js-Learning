@@ -29,7 +29,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 // Create a mesh and add it to the scene
 //const geometry = new THREE.BoxGeometry(1, 1, 1);
 const geometry = new THREE.BufferGeometry();
-const array = new Float32Array([0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0]);
+const count = 500;
+const array = new Float32Array(count * 3);
+for (let i = 0; i < count; i++) {
+  array[i] = Math.random() - 0.5;
+}
+
 geometry.setAttribute("position", new THREE.BufferAttribute(array, 3));
 const material = new THREE.MeshBasicMaterial({
   color: 0x00ff00,
